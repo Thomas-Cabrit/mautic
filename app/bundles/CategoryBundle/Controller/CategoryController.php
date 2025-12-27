@@ -369,8 +369,8 @@ class CategoryController extends AbstractFormController
                     );
 
                     /** @var SubmitButton $applySubmitButton */
-                    $applySubmitButton = $form->get('buttons')->get('apply');
-                    if ($applySubmitButton->isClicked()) {
+                    $applySubmitButton = ($form->get('buttons')->has('apply')) ? $form->get('buttons')->get('apply') : null;
+                    if ($applySubmitButton && $applySubmitButton->isClicked()) {
                         // Rebuild the form with new action so that apply doesn't keep creating a clone
                         $action = $this->generateUrl(
                             'mautic_category_action',
